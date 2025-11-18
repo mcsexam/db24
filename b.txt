@@ -1,0 +1,16 @@
+Sample Insert 
+CREATE (:Book {name:"Java", type:"text"}), (:Book {name:"DBMS", type:"reference"}), (:Student {name:"Rohan"}), (:Student {name:"Sneha"});
+
+Queries
+
+a) Display names of books of type "text" 
+MATCH (b:Book {type:"text"}) RETURN b.name;
+
+b) Display students who bought both "text" and "reference" books 
+MATCH (s:Student)-[:BOUGHT]->(b1:Book {type:"text"}) MATCH (s)-[:BOUGHT]->(b2:Book {type:"reference"}) RETURN s.name;
+
+c) Display book most recommended by students 
+MATCH (s:Student)-[:RECOMMEND]->(b:Book) RETURN b.name, count(s) AS total ORDER BY total DESC LIMIT 1;
+
+d) Display students who purchased more than 1 book
+MATCH (s:Student)-[:BOUGHT]->(b:Book) WITH s, count(b) AS total WHERE total > 1 RETURN s.name;
